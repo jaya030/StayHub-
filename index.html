@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StayHub Hotel - Management Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-logo">S</span>
+          <div class="brand-text">
+            <span class="brand-title">StayHub</span>
+            <span class="brand-subtitle">Hotel Manager</span>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="nav-item active" data-section="dashboard">
+            <span class="nav-icon">🏠</span>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item" data-section="rooms">
+            <span class="nav-icon">🛏️</span>
+            <span>Rooms</span>
+          </button>
+          <button class="nav-item" data-section="bookings">
+            <span class="nav-icon">📅</span>
+            <span>Bookings</span>
+          </button>
+          <button class="nav-item" data-section="guests">
+            <span class="nav-icon">👤</span>
+            <span>Guests</span>
+          </button>
+          <button class="nav-item" data-section="staff">
+            <span class="nav-icon">🧑‍🍳</span>
+            <span>Staff</span>
+          </button>
+          <button class="nav-item" data-section="dining">
+            <span class="nav-icon">🍽️</span>
+            <span>Dining</span>
+          </button>
+          <button class="nav-item" data-section="settings">
+            <span class="nav-icon">⚙️</span>
+            <span>Settings</span>
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="field-group">
+            <button id="darkModeBtn" class="secondary-btn full-width">
+              Dark mode
+            </button>
+            <button id="lightModeBtn" class="secondary-btn full-width">
+              Light mode
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1 class="topbar-title">StayHub Hotel Dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <button id="newBookingBtn" class="primary-btn">
+              + New Booking
+            </button>
+          </div>
+        </header>
+
+        <section id="dashboard" class="section active">
+          <div class="card-grid">
+            <article class="card kpi-card">
+              <div class="kpi-label">Occupancy</div>
+              <div class="kpi-value" id="kpiOccupancy">78%</div>
+              <div class="kpi-trend positive">+5% vs yesterday</div>
+            </article>
+            <article class="card kpi-card">
+              <div class="kpi-label">Available Rooms</div>
+              <div class="kpi-value" id="kpiAvailableRooms">14</div>
+              <div class="kpi-trend">42 total</div>
+            </article>
+            <article class="card kpi-card">
+              <div class="kpi-label">Check-ins Today</div>
+              <div class="kpi-value" id="kpiCheckins">9</div>
+              <div class="kpi-trend">3 pending arrivals</div>
+            </article>
+            <article class="card kpi-card">
+              <div class="kpi-label">Revenue (Today)</div>
+              <div class="kpi-value" id="kpiRevenue">$3,420</div>
+              <div class="kpi-trend positive">+12% vs avg</div>
+            </article>
+          </div>
+
+          <div class="layout-two-column">
+            <article class="card">
+              <div class="card-header">
+                <h2>Today&apos;s Bookings</h2>
+                <span class="badge">Live</span>
+              </div>
+              <table class="table" id="todayBookingsTable">
+                <thead>
+                  <tr>
+                    <th>Guest</th>
+                    <th>Room</th>
+                    <th>Check-in</th>
+                    <th>Nights</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Filled by JS -->
+                </tbody>
+              </table>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h2>Room Status</h2>
+              </div>
+              <div id="roomStatusChips" class="chip-row">
+                <!-- Filled by JS -->
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="rooms" class="section">
+          <article class="card">
+            <div class="card-header">
+              <h2>Rooms</h2>
+              <button class="primary-outline-btn small">+ Add Room</button>
+            </div>
+            <div id="roomGallery" class="room-gallery">
+              <!-- Filled by JS with room photos -->
+            </div>
+            <div class="filters-row">
+              <div class="field">
+                <label for="roomFilterStatus">Status</label>
+                <select id="roomFilterStatus">
+                  <option value="all">All</option>
+                  <option value="available">Available</option>
+                  <option value="occupied">Occupied</option>
+                  <option value="cleaning">Cleaning</option>
+                  <option value="maintenance">Maintenance</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="roomFilterType">Type</label>
+                <select id="roomFilterType">
+                  <option value="all">All</option>
+                  <option value="standard">Standard</option>
+                  <option value="deluxe">Deluxe</option>
+                  <option value="suite">Suite</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="roomFilterAC">AC / Non-AC</label>
+                <select id="roomFilterAC">
+                  <option value="all">All</option>
+                  <option value="ac">AC</option>
+                  <option value="non-ac">Non-AC</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Price range ($)</label>
+                <div class="inline-inputs">
+                  <input
+                    id="roomFilterMinPrice"
+                    type="number"
+                    min="0"
+                    placeholder="Min"
+                  />
+                  <span class="inline-separator">–</span>
+                  <input
+                    id="roomFilterMaxPrice"
+                    type="number"
+                    min="0"
+                    placeholder="Max"
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="roomFilterCapacity">Capacity (min)</label>
+                <input
+                  id="roomFilterCapacity"
+                  type="number"
+                  min="1"
+                  max="8"
+                  placeholder="e.g. 2"
+                />
+              </div>
+            </div>
+            <div class="filters-row">
+              <div class="field">
+                <label>Check availability by date</label>
+                <div class="inline-inputs">
+                  <input id="availabilityFrom" type="date" />
+                  <span class="inline-separator">→</span>
+                  <input id="availabilityTo" type="date" />
+                </div>
+              </div>
+              <div class="field">
+                <label>&nbsp;</label>
+                <button id="checkAvailabilityBtn" class="primary-outline-btn small">
+                  Check availability
+                </button>
+              </div>
+            </div>
+            <table class="table" id="roomsTable">
+              <thead>
+                <tr>
+                  <th>Room</th>
+                  <th>Type</th>
+                  <th>Rate / Night</th>
+                  <th>AC</th>
+                  <th>Capacity</th>
+                  <th>Status</th>
+                  <th>Facilities</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Filled by JS -->
+              </tbody>
+            </table>
+          </article>
+        </section>
+
+        <section id="dining" class="section">
+          <article class="card">
+            <div class="card-header">
+              <h2>Dining & Room Service</h2>
+            </div>
+            <div class="layout-two-column">
+              <div>
+                <h3 class="subheading">Menu card</h3>
+                <div class="menu-grid">
+                  <div class="menu-card">
+                    <div class="menu-card-header">
+                      <img
+                        src="https://images.unsplash.com/photo-1504753793650-d4a2b783c15e?auto=format&fit=crop&w=300&q=60"
+                        alt="Breakfast"
+                        class="menu-card-image"
+                      />
+                      <h4>Breakfast</h4>
+                    </div>
+                    <ul>
+                      <li>Idli / Dosa platter <span>₹120</span></li>
+                      <li>Omelette with toast <span>₹150</span></li>
+                      <li>Poori bhaji <span>₹130</span></li>
+                      <li>Fresh fruit bowl <span>₹110</span></li>
+                    </ul>
+                  </div>
+                  <div class="menu-card">
+                    <div class="menu-card-header">
+                      <img
+                        src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=300&q=60"
+                        alt="Lunch"
+                        class="menu-card-image"
+                      />
+                      <h4>Lunch</h4>
+                    </div>
+                    <ul>
+                      <li>Veg thali <span>₹220</span></li>
+                      <li>Chicken biryani <span>₹260</span></li>
+                      <li>Paneer butter masala with naan <span>₹240</span></li>
+                      <li>Curd rice <span>₹140</span></li>
+                    </ul>
+                  </div>
+                  <div class="menu-card">
+                    <div class="menu-card-header">
+                      <img
+                        src="https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&fit=crop&w=300&q=60"
+                        alt="Dinner"
+                        class="menu-card-image"
+                      />
+                      <h4>Dinner</h4>
+                    </div>
+                    <ul>
+                      <li>Veg fried rice & manchurian <span>₹230</span></li>
+                      <li>Grilled fish with veggies <span>₹320</span></li>
+                      <li>Dal tadka & jeera rice <span>₹210</span></li>
+                      <li>Pasta in white sauce <span>₹230</span></li>
+                    </ul>
+                  </div>
+                  <div class="menu-card">
+                    <div class="menu-card-header">
+                      <img
+                        src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=300&q=60"
+                        alt="Snacks and beverages"
+                        class="menu-card-image"
+                      />
+                      <h4>Snacks & Beverages</h4>
+                    </div>
+                    <ul>
+                      <li>French fries <span>₹120</span></li>
+                      <li>Sandwich (veg / cheese) <span>₹140</span></li>
+                      <li>Tea / Coffee <span>₹60</span></li>
+                      <li>Fresh lime soda <span>₹80</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3 class="subheading">Place order to room (optional)</h3>
+                <form id="foodOrderForm">
+                  <div class="field-group">
+                    <div class="field">
+                      <label for="orderRoomNumber">Room number</label>
+                      <input
+                        id="orderRoomNumber"
+                        type="text"
+                        placeholder="e.g. 201"
+                        required
+                      />
+                    </div>
+                    <div class="field">
+                      <label for="orderGuestName">Guest name</label>
+                      <input
+                        id="orderGuestName"
+                        type="text"
+                        placeholder="Guest name"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="orderItems"
+                      >Items (e.g. &quot;2x Idli, 1x Coffee&quot;)</label
+                    >
+                    <textarea
+                      id="orderItems"
+                      rows="3"
+                      placeholder="List the food items to deliver"
+                      required
+                    ></textarea>
+                  </div>
+                  <div class="field-group">
+                    <div class="field">
+                      <label for="orderTime">Preferred time</label>
+                      <input
+                        id="orderTime"
+                        type="time"
+                      />
+                    </div>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="submit" class="primary-btn small full-width">
+                      Place order
+                    </button>
+                  </div>
+                </form>
+                <div class="orders-list">
+                  <h4 class="subheading">Recent room orders</h4>
+                  <table class="table" id="ordersTable">
+                    <thead>
+                      <tr>
+                        <th>Room</th>
+                        <th>Guest</th>
+                        <th>Items</th>
+                        <th>Time</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- Filled by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section id="bookings" class="section">
+          <article class="card">
+            <div class="card-header">
+              <h2>Bookings</h2>
+              <button class="primary-outline-btn small" id="openBookingForm">
+                + New Booking
+              </button>
+            </div>
+            <table class="table" id="bookingsTable">
+              <thead>
+                <tr>
+                  <th>Guest</th>
+                  <th>Room</th>
+                  <th>Check-in</th>
+                  <th>Check-out</th>
+                  <th>Guests</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Filled by JS -->
+              </tbody>
+            </table>
+          </article>
+        </section>
+
+        <section id="guests" class="section">
+          <article class="card">
+            <div class="card-header">
+              <h2>Guests</h2>
+            </div>
+            <table class="table" id="guestsTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Last Stay</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Filled by JS -->
+              </tbody>
+            </table>
+          </article>
+        </section>
+
+        <section id="staff" class="section">
+          <article class="card">
+            <div class="card-header">
+              <h2>Staff</h2>
+            </div>
+            <table class="table" id="staffTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Role</th>
+                  <th>Shift</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Filled by JS -->
+              </tbody>
+            </table>
+          </article>
+        </section>
+
+        <section id="settings" class="section">
+          <article class="card">
+            <div class="card-header">
+              <h2>Settings</h2>
+            </div>
+            <form class="settings-form">
+              <div class="field-group">
+                <div class="field">
+                  <label for="hotelName">Hotel name</label>
+                  <input
+                    id="hotelName"
+                    type="text"
+                    placeholder="StayHub Hotel"
+                  />
+                </div>
+                <div class="field">
+                  <label for="currency">Currency</label>
+                  <select id="currency">
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="INR">INR (₹)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field checkbox-field">
+                  <input id="autoAssignRooms" type="checkbox" checked />
+                  <label for="autoAssignRooms">
+                    Automatically assign available rooms for new bookings
+                  </label>
+                </div>
+              </div>
+
+              <button type="button" class="primary-btn small">
+                Save Settings
+              </button>
+            </form>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <!-- Booking modal -->
+    <div id="bookingModal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2>New Booking</h2>
+          <button id="closeBookingModal" class="icon-btn">&times;</button>
+        </div>
+        <form id="bookingForm" class="modal-body">
+          <div class="field-group">
+            <div class="field">
+              <label for="guestName">Guest name</label>
+              <input
+                id="guestName"
+                type="text"
+                placeholder="John Doe"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="guestEmail">Email</label>
+              <input
+                id="guestEmail"
+                type="email"
+                placeholder="guest@example.com"
+              />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field">
+              <label for="checkIn">Check-in</label>
+              <input id="checkIn" type="date" required />
+            </div>
+            <div class="field">
+              <label for="checkOut">Check-out</label>
+              <input id="checkOut" type="date" required />
+            </div>
+            <div class="field">
+              <label for="numGuests">Guests</label>
+              <input
+                id="numGuests"
+                type="number"
+                min="1"
+                max="6"
+                value="2"
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="roomSelect">Room</label>
+            <select id="roomSelect" required>
+              <!-- Filled by JS -->
+            </select>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="secondary-btn" id="cancelBooking">
+              Cancel
+            </button>
+            <button type="submit" class="primary-btn">
+              Save Booking
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
+

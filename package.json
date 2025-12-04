@@ -1,0 +1,21 @@
+{
+  "name": "hotel-management-website",
+  "version": "1.0.0",
+  "description": "Static hotel management dashboard UI built with HTML, CSS, and JavaScript.",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  },
+  "keywords": [
+    "hotel",
+    "management",
+    "dashboard",
+    "frontend"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {}
+}
+
+
+
